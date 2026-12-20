@@ -1,0 +1,18 @@
+name: SBOM Scan
+
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - 'v*'
+
+jobs:
+  sbom-scan:
+    runs-on: forgejo
+
+    steps:
+      - uses: luzifer/actions/dependencytrack-scan@8bf84e064a902ac38ea74fb9148c1725e4583e9c # develop
+        with:
+          token: ${{ secrets.DT_TOKEN }}
+          url: https://dt.hub.luzifer.io
